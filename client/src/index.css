@@ -406,3 +406,4 @@ img { display: block; max-width: 100%; }
   .form-grid { grid-template-columns: 1fr; }
   .form-grid label.full { grid-column: auto; }
 }
+img{color:transparent}
