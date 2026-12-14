@@ -84,6 +84,43 @@ function Header({ setCartOpen, setSearchOpen }: Pick<ShellProps, "setCartOpen" |
   );
 }
 
+const FORM_ENDPOINT = "https://formspree.io/f/mwlbonnp";
+
+function NewsletterForm() {
+  const [email, setEmail] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(false);
+  const submit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    if (data.get("_gotcha")) return;
+    setBusy(true);
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { Accept: "application/json", "Content-Type": "application/json" },
+        body: JSON.stringify({ email, _subject: "New newsletter sign-up · Atelier Noir", form_type: "Atelier Noir newsletter" }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      setDone(true);
+      setEmail("");
+      toast.success("Thank you. You are on the list.");
+    } catch {
+      toast.error("We could not subscribe you just now. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  };
+  if (done) return <p className="newsletter-done">Thank you. You are on the list.</p>;
+  return (
+    <form className="newsletter-form" onSubmit={submit}>
+      <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hp-field" />
+      <input type="email" name="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email address" aria-label="Email address" autoComplete="email" />
+      <button type="submit" disabled={busy} aria-label="Subscribe"><ArrowUpRight size={18} strokeWidth={1.4} /></button>
+    </form>
+  );
+}
+
 function Footer() {
   const [, setLocation] = useLocation();
   return (
@@ -96,10 +133,7 @@ function Footer() {
         <div className="newsletter-block">
           <span className="eyebrow">The dispatch</span>
           <h3>Notes on objects, places and the lives we give them.</h3>
-          <form className="newsletter-form" onSubmit={(event) => { event.preventDefault(); toast("Newsletter sign-up is not connected in this demo store yet."); }}>
-            <input type="email" required placeholder="Email address" aria-label="Email address" />
-            <button type="submit" aria-label="Subscribe"><ArrowUpRight size={18} strokeWidth={1.4} /></button>
-          </form>
+          <NewsletterForm />
         </div>
       </div>
       <div className="footer-bottom">

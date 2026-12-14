@@ -407,3 +407,10 @@ img { display: block; max-width: 100%; }
   .form-grid label.full { grid-column: auto; }
 }
 img{color:transparent}
+
+/* Newsletter: honest, tidy states */
+.newsletter-form input:-webkit-autofill,
+.newsletter-form input:-webkit-autofill:focus { -webkit-box-shadow: 0 0 0 40px var(--paper, #f4f2ed) inset; -webkit-text-fill-color: var(--ink, #151515); transition: background-color 9999s; }
+.newsletter-form button:disabled { opacity: .4; cursor: progress; }
+.newsletter-form .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.newsletter-done { margin: 0; padding: 11px 0; border-bottom: 1px solid var(--ink); font-size: 14px; }

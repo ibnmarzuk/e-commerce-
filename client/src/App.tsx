@@ -30,7 +30,7 @@ export default function App() {
       <ThemeProvider defaultTheme="light">
         <TooltipProvider>
           <StoreProvider>
-            <Toaster />
+            <Toaster position="top-center" />
             <Router />
           </StoreProvider>
         </TooltipProvider>
